@@ -1,0 +1,8 @@
+
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${not empty active}">
+    <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status">
+        <div class="me-auto">Bạn đang làm <strong><c:out value="${activeExam.title}"/></strong>.</div>
+        <a class="btn btn-sm btn-outline-primary" href="${pageContext.request.contextPath}/exams/attempt?id=${active.id}">Quay lại bài đang làm</a>
+    </div>
+</c:if>

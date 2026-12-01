@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${not empty error}">
+    <div class="alert alert-danger sq-feedback" role="alert"><c:out value="${error}"/></div>
+</c:if>
+<c:if test="${not empty success}">
+    <div class="alert alert-success sq-feedback" role="status"><c:out value="${success}"/></div>
+</c:if>
