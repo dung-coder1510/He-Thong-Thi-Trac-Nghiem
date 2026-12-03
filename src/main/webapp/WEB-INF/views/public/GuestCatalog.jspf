@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="guest-page-heading">
+    <h1>Danh mục lớp học phần</h1>
+</div>
+
+<div class="guest-catalog">
+    <c:if test="${empty lopList}">
+        <p class="guest-catalog-empty">Chưa có lớp học phần đang mở.</p>
+    </c:if>
+    <c:forEach var="hk" items="${hocKyList}">
+        <c:if test="${not empty catalogCounts[hk.id]}">
+            <details class="guest-semester" data-semester open>
+                <summary class="guest-semester-heading">
+                    <c:out value="${hk.tenHocKy}"/>
+                    <c:choose><c:when test="${not empty hk.namHoc}">(<c:out value="${hk.namHoc}"/>)</c:when><c:otherwise>— <c:out value="${hk.tenKhoaHoc}"/></c:otherwise></c:choose>
+                </summary>
+                <div class="guest-faculty-list">
+                    <c:forEach var="k" items="${khoaList}">
+                        <c:if test="${catalogCounts[hk.id][k.id] gt 0}">
+                            <a class="guest-faculty-link" href="${pageContext.request.contextPath}/lop-hoc-phan?view=classes&amp;hocKyId=${hk.id}&amp;khoaId=${k.id}">
+                                <span class="guest-faculty-arrow" aria-hidden="true"></span>
+                                <span class="guest-faculty-name"><c:out value="${k.tenKhoa}"/></span>
+                                <span class="guest-catalog-count">(${catalogCounts[hk.id][k.id]})</span>
+                            </a>
+                        </c:if>
+                    </c:forEach>
+                </div>
+            </details>
+        </c:if>
+    </c:forEach>
+</div>

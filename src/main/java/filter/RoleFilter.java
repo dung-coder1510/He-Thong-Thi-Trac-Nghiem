@@ -3,7 +3,7 @@ package filter;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import controller.auth.AuthSession;
+import controller.AuthSession;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -13,58 +13,64 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.bean.AuthenticatedUser;
-import model.bo.AuthBO;
+import model.BEAN.User;
+import model.BO.AuthBO;
 
-@WebFilter({"/admin/*", "/student/*"})
-public class RoleFilter implements Filter {
+/**
+ * Kiểm tra đăng nhập, trạng thái ACTIVE và vai trò cho các đường dẫn /admin/*, /teacher/*, /student/*.
+ * Guest chỉ được truy cập vùng công khai bên ngoài (/lop-hoc-phan).
+ */
+@WebFilter({"/admin/*", "/teacher/*", "/student/*"})
+public final class RoleFilter implements Filter {
 
-    private final AuthBO auth = new AuthBO();
+    private final AuthBO authBO = new AuthBO();
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        HttpServletRequest httpRequest = (HttpServletRequest) request;
-        HttpServletResponse httpResponse = (HttpServletResponse) response;
-        AuthSession.noStore(httpResponse);
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse resp = (HttpServletResponse) response;
+        AuthSession.noStore(resp);
 
-        AuthenticatedUser sessionUser = AuthSession.getUser(httpRequest);
+        User sessionUser = AuthSession.getUser(req);
         if (sessionUser == null) {
-            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+            resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        AuthenticatedUser currentUser;
+        User currentUser;
         try {
-            currentUser = auth.findActiveAccount(sessionUser.getId());
+            currentUser = authBO.findActiveById(sessionUser.getId());
         } catch (SQLException e) {
-            httpRequest.getServletContext().log("Could not check the account status.", e);
-            httpResponse.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            req.getServletContext().log("Không thể kiểm tra trạng thái tài khoản.", e);
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             return;
         }
 
-        HttpSession session = httpRequest.getSession(false);
-        if (session == null) {
-            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
-            return;
-        }
-
-        try {
-            if (currentUser == null) {
+        HttpSession session = req.getSession(false);
+        if (currentUser == null) {
+            if (session != null) {
                 session.invalidate();
-                httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
-                return;
             }
-            session.setAttribute(AuthSession.USER, currentUser);
-        } catch (IllegalStateException e) {
-            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+            resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
+        if (session != null) {
+            session.setAttribute(AuthSession.USER, currentUser);
+        }
 
-        String path = httpRequest.getServletPath();
-        String requiredRole = path.equals("/admin") || path.startsWith("/admin/") ? "ADMIN" : "STUDENT";
-        if (!requiredRole.equals(currentUser.getRole())) {
-            httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
+        String path = req.getServletPath();
+        String requiredRole;
+        if (path.startsWith("/admin")) {
+            requiredRole = "ADMIN";
+        } else if (path.startsWith("/teacher")) {
+            requiredRole = "TEACHER";
+        } else {
+            requiredRole = "STUDENT";
+        }
+
+        if (!requiredRole.equalsIgnoreCase(currentUser.getVaiTro())) {
+            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
 

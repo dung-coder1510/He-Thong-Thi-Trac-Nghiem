@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:if test="${not empty sessionScope.authUser}">
+    <nav class="menu">
+        <c:choose>
+            <c:when test="${sessionScope.authUser.vaiTro eq 'ADMIN'}">
+                <a class="${navSection eq 'home' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/home">Tổng quan</a>
+                <a class="${navSection eq 'hoc-vu' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/hoc-vu">Học vụ</a>
+                <a class="${navSection eq 'lop-hoc-phan' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/lop-hoc-phan">Lớp học phần</a>
+                <a class="${navSection eq 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">Tài khoản</a>
+            </c:when>
+            <c:when test="${sessionScope.authUser.vaiTro eq 'TEACHER'}">
+                <a class="${navSection eq 'home' or navSection eq 'lop-hoc-phan' ? 'active' : ''}" href="${pageContext.request.contextPath}/teacher/home">Lớp phụ trách</a>
+                <a class="${navSection eq 'chuong' ? 'active' : ''}" href="${pageContext.request.contextPath}/teacher/chuong">Chương</a>
+                <a class="${navSection eq 'cau-hoi' ? 'active' : ''}" href="${pageContext.request.contextPath}/teacher/cau-hoi">Ngân hàng câu hỏi</a>
+                <a class="${navSection eq 'mau-de-thi' ? 'active' : ''}" href="${pageContext.request.contextPath}/teacher/mau-de-thi">Ngân hàng đề</a>
+                <a class="${navSection eq 'ky-thi' ? 'active' : ''}" href="${pageContext.request.contextPath}/teacher/ky-thi">Kỳ thi</a>
+            </c:when>
+            <c:otherwise>
+                <a class="${navSection eq 'home' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/home">Trang chủ</a>
+                <a class="${navSection eq 'lop-hoc-phan' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/lop-hoc-phan">Lớp học phần của tôi</a>
+                <a class="${navSection eq 'ket-qua' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/ket-qua">Lịch sử thi</a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+</c:if>

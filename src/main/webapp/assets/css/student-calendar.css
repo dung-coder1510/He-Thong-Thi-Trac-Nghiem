@@ -1,0 +1,371 @@
+/* Calendar page only. Other student pages use the original shared styles. */
+body.st-calendar-page {
+    --st-primary: #2563EB;
+    --st-primary-hover: #1D4ED8;
+    --st-primary-text: #1D4ED8;
+    --st-page: #F4F7FB;
+    --st-soft: #EFF6FF;
+    --st-sidebar: #18324F;
+    --st-sidebar-dark: #142B44;
+    --st-border: #E2E8F0;
+    --st-border-strong: #CBD5E1;
+    --st-text: #172B45;
+    --st-muted: #5B6B80;
+    --st-event-bg: #EDF4FF;
+    --st-event-border: #C6DAF7;
+    --st-event-text: #1E40AF;
+}
+
+body.st-calendar-page {
+    font-size: 13px;
+    background: var(--st-page);
+}
+
+body.st-calendar-page a:focus-visible,
+body.st-calendar-page button:focus-visible,
+body.st-calendar-page input:focus-visible {
+    outline: 2px solid var(--st-primary);
+}
+
+body.st-calendar-page .st-sidebar {
+    background: var(--st-sidebar);
+    border-right: 1px solid var(--st-sidebar-dark);
+}
+
+body.st-calendar-page .st-brand {
+    height: 50px;
+    background: var(--st-sidebar-dark);
+}
+
+body.st-calendar-page .st-brand-mark {
+    color: var(--st-sidebar);
+}
+
+body.st-calendar-page .st-profile {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.st-calendar-page .st-avatar {
+    border-radius: 50%;
+}
+
+body.st-calendar-page .st-nav-item.active {
+    background: #264B73;
+    border-left-color: #93C5FD;
+}
+
+body.st-calendar-page .st-submenu > a.active {
+    background: #264B73;
+    border-left-color: #93C5FD;
+}
+
+body.st-calendar-page .st-main {
+    background: var(--st-page);
+}
+
+body.st-calendar-page .st-topbar {
+    height: 50px;
+}
+
+body.st-calendar-page .st-menu-btn:hover {
+    background: var(--st-soft);
+}
+
+body.st-calendar-page .st-content {
+    padding: 18px 20px;
+}
+
+body.st-calendar-page .st-card {
+    border-radius: 8px;
+}
+
+body.st-calendar-page .st-btn {
+    border-radius: 6px;
+}
+
+body.st-calendar-page .st-btn:hover {
+    background: var(--st-soft);
+}
+
+body.st-calendar-page .st-btn-primary {
+    background: var(--st-primary);
+    border-color: var(--st-primary);
+}
+
+body.st-calendar-page .st-btn-primary:hover {
+    background: var(--st-primary-hover);
+    border-color: var(--st-primary-hover);
+}
+
+body.st-calendar-page #student-calendar.st-card {
+    padding: 16px;
+}
+
+body.st-calendar-page .st-cal-toolbar {
+    margin-bottom: 14px;
+}
+
+body.st-calendar-page .st-cal-title {
+    font-size: 17px;
+}
+
+body.st-calendar-page .st-cal-tab {
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+body.st-calendar-page .st-cal-tab:hover {
+    background: var(--st-soft);
+}
+
+body.st-calendar-page .st-cal-tab.active {
+    background: var(--st-primary);
+    border-color: var(--st-primary);
+}
+
+body.st-calendar-page .st-cal-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+    color: var(--st-muted);
+    font-size: 11.5px;
+}
+
+body.st-calendar-page .st-cal-legend {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+body.st-calendar-page .st-cal-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.st-calendar-page .st-cal-legend > span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st-primary);
+}
+
+body.st-calendar-page .st-cal-legend > .is-closed::before {
+    background: #94A3B8;
+}
+
+body.st-calendar-page .st-cal-wrap {
+    border-radius: 7px;
+}
+
+body.st-calendar-page .st-cal-weekdays {
+    background: #F8FAFC;
+}
+
+body.st-calendar-page .st-cal-weekdays > div {
+    padding: 9px 6px;
+}
+
+body.st-calendar-page .st-cal-week {
+    flex: 1 0 auto;
+}
+
+body.st-calendar-page .st-cal-cell {
+    padding: 6px 8px;
+}
+
+body.st-calendar-page .st-cal-cell.is-other {
+    background: #F8FAFC;
+    color: #94A3B8;
+}
+
+body.st-calendar-page .st-cal-cell.is-today {
+    background: #F0F6FF;
+}
+
+body.st-calendar-page .st-cal-daynum {
+    height: 26px;
+    font-size: 12px;
+}
+
+body.st-calendar-page .st-cal-daybadge {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+body.st-calendar-page .st-cal-cell.is-today .st-cal-daybadge {
+    background: var(--st-primary);
+}
+
+body.st-calendar-page .st-cal-events {
+    row-gap: 5px;
+    padding: 34px 0 7px;
+}
+
+body.st-calendar-page .st-cal-bar {
+    min-width: 0;
+    font-size: 11px;
+    background: var(--st-event-bg);
+    color: var(--st-event-text);
+    border-top: 1px solid var(--st-event-border);
+    border-bottom: 1px solid var(--st-event-border);
+    padding: 3px 8px;
+    transition: background-color 0.15s ease;
+}
+
+body.st-calendar-page .st-cal-bar.is-start {
+    border-left: 1px solid var(--st-event-border);
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+body.st-calendar-page .st-cal-bar.is-end {
+    border-right: 1px solid var(--st-event-border);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+body.st-calendar-page .st-cal-bar:hover {
+    background: #E1EDFF;
+}
+
+body.st-calendar-page .st-cal-bar.is-closed {
+    background: #F1F5F9;
+    color: #475569;
+    border-color: #DFE6EF;
+}
+
+body.st-calendar-page .st-cal-bar.is-closed.is-start {
+    border-left-color: #DFE6EF;
+}
+
+body.st-calendar-page .st-cal-bar.is-closed:hover {
+    background: #E8EEF5;
+}
+
+body.st-calendar-page .st-cal-agenda li {
+    padding: 14px 12px;
+}
+
+body.st-calendar-page .st-cal-agenda li > div {
+    min-width: 0;
+}
+
+body.st-calendar-page .st-cal-agenda-title {
+    display: block;
+    font-weight: 600;
+}
+
+body.st-calendar-page .st-cal-agenda-meta {
+    display: block;
+    margin-top: 4px;
+    color: var(--st-muted);
+    font-size: 11.5px;
+}
+
+body.st-calendar-page .st-cal-agenda .st-btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+    body.st-calendar-page .st-sidebar {
+        width: 190px;
+    }
+
+    body.st-calendar-page.sidebar-collapsed .st-sidebar {
+        margin-left: -190px;
+    }
+
+    body.st-calendar-page .st-content {
+        padding: 12px;
+    }
+
+    body.st-calendar-page #student-calendar.st-card {
+        padding: 12px;
+    }
+
+    body.st-calendar-page .st-cal-toolbar {
+        gap: 10px;
+    }
+
+    body.st-calendar-page .st-cal-title {
+        order: -1;
+        width: 100%;
+    }
+
+    body.st-calendar-page .st-cal-group {
+        flex-wrap: wrap;
+    }
+
+    body.st-calendar-page .st-cal-cell {
+        padding: 5px 3px;
+    }
+
+    body.st-calendar-page .st-cal-bar {
+        padding: 3px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (max-width: 540px) {
+    body.st-calendar-page .st-shell {
+        flex-direction: column;
+    }
+
+    body.st-calendar-page .st-sidebar {
+        width: 100%;
+    }
+
+    body.st-calendar-page .st-brand {
+        height: 46px;
+    }
+
+    body.st-calendar-page .st-profile {
+        padding: 10px 16px;
+    }
+
+    body.st-calendar-page .st-nav {
+        padding: 4px 0;
+    }
+
+    body.st-calendar-page.sidebar-collapsed .st-sidebar {
+        display: none;
+        margin-left: 0;
+    }
+
+    body.st-calendar-page .st-main {
+        min-height: 100vh;
+    }
+
+    body.st-calendar-page .st-topbar {
+        padding: 0 12px;
+    }
+
+    body.st-calendar-page .st-topbar-user {
+        font-size: 11px;
+    }
+
+    body.st-calendar-page .st-cal-tab {
+        padding: 6px 9px;
+    }
+
+    body.st-calendar-page .st-cal-week {
+        min-height: 82px;
+    }
+
+    body.st-calendar-page .st-cal-caption {
+        font-size: 11px;
+    }
+
+    body.st-calendar-page .st-cal-agenda li {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,41 @@
+# Generated Java builds and deployable archives
+/build/
+/target/
+/out/
+*.class
+*.war
+*.ear
+
+# Local UI checks, screenshots and backups
+/output/
+
+# IDE workspace and machine-specific files
+/.metadata/
+/.recommenders/
+/.idea/
+/.vscode/
+*.iml
+*.iws
+*.ipr
+*.launch
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local.properties
+
+# Logs, temporary files and editor backups
+/logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
